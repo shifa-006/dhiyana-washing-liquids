@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin - DHIYANA WASHING LIQUIDS</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #8e2de2, #ff6a88);
+  color: white;
+  text-align: center;
+}
+
+input {
+  margin: 5px;
+  padding: 8px;
+}
+
+button {
+  padding: 8px;
+  background: green;
+  color: white;
+  border: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Admin Panel</h1>
+
+<input id="name" placeholder="Product Name"><br>
+<input id="price" placeholder="Price"><br>
+<input id="image" placeholder="Image path (images/xxx.jpeg)"><br>
+
+<button onclick="addProduct()">Add Product</button>
+
+<script>
+
+function addProduct() {
+
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+  const image = document.getElementById("image").value;
+
+  fetch('http://localhost:5001/add-product', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({
+      name: name,
+      price: price,
+      images: [image]
+    })
+  })
+  .then(res => res.json())
+  .then(() => alert("Product Added"));
+
+}
+
+</script>
+
+</body>
+</html>

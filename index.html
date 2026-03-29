@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DHIYANA WASHING LIQUIDS</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(to right, #8e2de2, #ff6a88);
+  color: white;
+  text-align: center;
+}
+
+h1 {
+  padding: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  color: black;
+  margin: 15px;
+  padding: 15px;
+  width: 220px;
+  border-radius: 10px;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+button {
+  padding: 8px;
+  margin: 5px;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart-btn { background: green; }
+.buy-btn { background: purple; }
+
+a {
+  color: white;
+  display: block;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 DHIYANA WASHING LIQUIDS</h1>
+
+<a href="cart.html">Go to Cart 🛒</a>
+
+<div class="container" id="products"></div>
+
+<script>
+
+// 👉 Load products
+fetch('http://localhost:5001/products')
+.then(res => res.json())
+.then(data => {
+
+  let html = "";
+
+  data.forEach(item => {
+    html += `
+    <div class="card">
+      <img src="http://localhost:5001/${item.images[0]}">
+      <h3>${item.name}</h3>
+      <p>₹${item.price}</p>
+
+      <button class="cart-btn" onclick="addToCart('${item.name}', ${item.price})">Add to Cart</button>
+      <button class="buy-btn" onclick="buyNow('${item.name}', ${item.price})">Buy Now</button>
+    </div>
+    `;
+  });
+
+  document.getElementById("products").innerHTML = html;
+
+});
+
+// 🛒 Add to Cart + open cart page
+function addToCart(name, price) {
+
+  fetch('http://localhost:5001/cart', {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({product:name, price:price})
+  })
+  .then(() => {
+    window.location.href = "cart.html"; // 👉 auto open cart
+  });
+
+}
+
+// 📲 Buy Now → WhatsApp
+function buyNow(name, price) {
+
+  const phone = "919842753404"; // 👉 CHANGE THIS
+
+  const message = `🛒 Order Details:\n\nProduct: ${name}\nPrice: ₹${price}\n\nPlease confirm my order.`;
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, '_blank');
+}
+
+</script>
+
+</body>
+</html>
